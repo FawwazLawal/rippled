@@ -325,6 +325,9 @@ TEST_F(StringUtilitiesTest, trim_whitespace)
 
     // Interior whitespace is preserved.
     EXPECT_EQ(trimWhitespace("  a b\tc  "), "a b\tc");
+
+    std::string const padded("  abc  ");
+    EXPECT_EQ(trimWhitespace(padded).data(), padded.data() + 2);
 }
 
 TEST_F(StringUtilitiesTest, to_lower)

@@ -127,7 +127,7 @@ Cluster::load(Section const& nodes)
             continue;
         }
 
-        update(*id, trimWhitespace(match[2]));
+        update(*id, std::string{trimWhitespace(match[2].str())});
     }
 
     return true;

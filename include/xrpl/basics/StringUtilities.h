@@ -133,8 +133,8 @@ parseUrl(ParsedUrl& pUrl, std::string const& strUrl);
  * @param str The string to trim.
  * @return @p str without leading or trailing whitespace.
  */
-std::string
-trimWhitespace(std::string str);
+std::string_view
+trimWhitespace(std::string_view str);
 
 /**
  * Fold ASCII upper case letters to lower case.

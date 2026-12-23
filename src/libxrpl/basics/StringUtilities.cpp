@@ -113,12 +113,12 @@ toAsciiLower(char c)
 
 }  // namespace
 
-std::string
-trimWhitespace(std::string str)
+std::string_view
+trimWhitespace(std::string_view str)
 {
-    auto const end = std::ranges::find_if_not(str | std::views::reverse, isAsciiSpace).base();
-    str.erase(end, str.end());
-    str.erase(str.begin(), std::ranges::find_if_not(str, isAsciiSpace));
+    str.remove_prefix(std::ranges::find_if_not(str, isAsciiSpace) - str.begin());
+    str.remove_suffix(
+        std::ranges::find_if_not(str | std::views::reverse, isAsciiSpace) - str.rbegin());
 
     return str;
 }
